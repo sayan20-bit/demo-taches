@@ -1,0 +1,159 @@
+:root {
+  --fond: #faf7f2;
+  --texte: #2b2b2b;
+  --principal: #c0562f;
+  --principal-fonce: #9d431f;
+  --bordure: #e3dccf;
+  --blanc: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+
+.navbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 28px;
+  background: var(--blanc);
+  border-bottom: 3px solid var(--principal);
+}
+
+.navbar a {
+  color: var(--texte);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover {
+  color: var(--principal);
+}
+
+.navbar a.active {
+  color: var(--principal);
+  font-weight: 600;
+  border-bottom-color: var(--principal);
+}
+
+/* ===== Cartes ===== */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--principal);
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s;
+}
+
+.carte:hover {
+  transform: translateY(-3px);
+}
+
+.bloc {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.grand-chiffre {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--principal);
+  margin: 8px 0;
+}
+
+/* ===== Boutons et champs ===== */
+.boutons {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--principal);
+  background: var(--blanc);
+  color: var(--principal);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover:not(:disabled) {
+  background: var(--principal);
+  color: var(--blanc);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button.actif {
+  background: var(--principal-fonce);
+  border-color: var(--principal-fonce);
+  color: var(--blanc);
+}
+
+input {
+  padding: 8px 10px;
+  border: 1px solid var(--bordure);
+  font-family: inherit;
+}
+
+input:focus {
+  outline: 2px solid var(--principal);
+  outline-offset: 1px;
+}
+
+.message-erreur {
+  color: #b00020;
+  font-weight: 600;
+}
+
+/* ===== Liste de tâches ===== */
+.liste-taches {
+  list-style: none;
+  padding: 0;
+}
+
+.liste-taches li {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  padding: 10px 14px;
+  margin-bottom: 6px;
+}
+
+.liste-taches a {
+  text-decoration: none;
+  color: var(--principal-fonce);
+}
+
+.liste-taches a:hover {
+  text-decoration: underline;
+}
